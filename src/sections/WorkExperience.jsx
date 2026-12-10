@@ -3,30 +3,35 @@ import WorkCard from "../components/WorkCard.jsx";
 import gsap from "gsap";
 import {useGSAP} from "@gsap/react";
 import {forwardRef} from "react";
-import {useMediaQuery} from "react-responsive";
 
 const WorkExperience = forwardRef((props, ref) => {
-    const isLargeScreen = useMediaQuery({minWidth: 769});
-
     useGSAP(() => {
-        if(isLargeScreen) {
+        const mm = gsap.matchMedia();
+
+        // Slide roles in only on larger screens, and only for visitors who haven't asked for
+        // reduced motion. If either stops matching (resize, OS setting), GSAP reverts the animation.
+        mm.add("(min-width: 769px) and (prefers-reduced-motion: no-preference)", () => {
             gsap.utils.toArray(".workText").forEach((text) => {
+                // A short slide: starting a full width off to the right (xPercent: 100) made the whole
+                // page wider than the screen until every role had scrolled into view.
                 gsap.from(text, {
                     opacity: 0,
-                    xPercent: 100,
+                    x: 64,
                     duration: 1,
-                    ease:"power2.inOut",
+                    ease: "power2.inOut",
                     scrollTrigger: {
                         trigger: text,
                         start: "top 60%"
                     }
-                })
-            }, "<");
-        }
-    }, [isLargeScreen]);
+                });
+            });
+        });
+    }, []);
 
     return (
-        <section ref={ref} className="c-space my-20 scroll-mt-20">
+        // overflow-x-clip: even the short slide must never widen the page. Unlike overflow-hidden,
+        // clip doesn't turn the section into its own scroll container.
+        <section ref={ref} className="c-space my-20 scroll-mt-20 overflow-x-clip">
             <div className="w-full text-white-600">
                 <p className="eyebrow">Ship's Log &middot; Ports of Call</p>
                 <h3 className="head-text">Work Experience</h3>
