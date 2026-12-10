@@ -59,7 +59,11 @@ const App = () => {
                 }}
             />
 
-            <Hero ref={heroRef}/>
+            <Hero
+                ref={heroRef}
+                onSeeProjects={() => scrollToSection(projectRef)}
+                onContact={() => scrollToSection(contactRef)}
+            />
             <SectionDivider leg="Leg 01" coord="41°N 74°W"/>
             <ProjectShowcase ref={projectRef}/>
             <SectionDivider leg="Leg 02" coord="38°N 90°W"/>
