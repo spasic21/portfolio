@@ -10,9 +10,6 @@ import {
 
 import {RiGithubFill, RiMusic2Line} from "react-icons/ri";
 import {CgPokemon} from "react-icons/cg";
-import creativity from "../assets/creativity.svg";
-import strategy from "../assets/strategy.svg";
-import code from "../assets/code.svg";
 
 import pokemonGameGif1 from "../assets/pokemonGameGif1.mp4";
 import pokemonGameGif2 from "../assets/pokemonGameGif2.mp4";
@@ -42,14 +39,6 @@ export const navLinks = [
     { id: 4, name: 'Tech' },
     { id: 5, name: 'Contact' },
 ];
-
-const baseHeroWords = [
-    {text: 'Creativity', imgPath: creativity},
-    {text: 'Strategy', imgPath: strategy},
-    {text: 'Code', imgPath: code},
-];
-
-export const heroWords = Array.from({length: 3}, () => baseHeroWords).flat();
 
 export const personalProjects = [
     {
