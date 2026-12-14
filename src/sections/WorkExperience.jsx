@@ -33,8 +33,8 @@ const WorkExperience = forwardRef((props, ref) => {
         // clip doesn't turn the section into its own scroll container.
         <section ref={ref} className="c-space my-20 scroll-mt-20 overflow-x-clip">
             <div className="w-full text-white-600">
-                <p className="eyebrow">Ship's Log &middot; Ports of Call</p>
-                <h3 className="head-text">Work Experience</h3>
+                <p className="eyebrow">Ship&rsquo;s Log &middot; Ports of Call</p>
+                <h2 className="head-text">Work Experience</h2>
 
                 <div className="sm:py-10 py-5 sm:px-5 px-2.5">
                     {workExperiences.map(({id, name, position, duration, responsibilities, icon}) => (

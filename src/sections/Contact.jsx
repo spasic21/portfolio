@@ -80,7 +80,7 @@ const Contact = forwardRef((props, ref) => {
             <div className="min-h-96 grid grid-cols-1 md:grid-cols-2 gap-10 justify-center">
                 <div>
                     <p className="eyebrow">Send a Signal &middot; Get in Touch</p>
-                    <h3 className="head-text">Contact Me</h3>
+                    <h2 className="head-text">Contact Me</h2>
                     <form onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
                         <label className="space-y-3">
                             <span className="field-label">

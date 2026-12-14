@@ -31,7 +31,7 @@ const TechStack = forwardRef((props, ref) => {
     return (
         <section ref={ref} className="c-space my-20 scroll-mt-20">
             <p className="eyebrow">The Arsenal &middot; Instruments Aboard</p>
-            <h3 className="head-text">Tech Stack</h3>
+            <h2 className="head-text">Tech Stack</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-10 py-5 sm:py-10">
                 {techStackIcons.map((icon) => (

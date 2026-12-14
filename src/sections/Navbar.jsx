@@ -33,12 +33,14 @@ const Navbar = ({onNavClick, activeSection}) => {
                     <div className="flex items-center gap-5">
                         <a href="/portfolio" className="group relative flex items-center gap-3">
                             <p className="font-display text-foam font-bold text-xl hover:text-gold transition-colors">Aleksandar</p>
-                            <span className="hidden lg:inline font-mono text-xs tracking-[0.2em] text-gold/80 uppercase">
-                                &#8982; {activeSection}
+                            {/* Log Pose — the navigator's compass; reads the section you're in */}
+                            <span aria-hidden="true" className="hidden lg:inline font-mono text-xs tracking-[0.2em] uppercase">
+                                <span className="text-white-500">Log Pose</span>
+                                <span className="text-gold/80"> &#8982; {activeSection}</span>
                             </span>
 
                             <span className="tool-tip">
-                                That's Me <span className="inline-block animate-wave origin-[70%_70%]">👋</span>
+                                That&rsquo;s Me <span className="inline-block animate-wave origin-[70%_70%]">👋</span>
                             </span>
                         </a>
                         <a href="https://github.com/spasic21" target="_blank" rel="noreferrer" className="group relative">

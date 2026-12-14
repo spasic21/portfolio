@@ -1,29 +1,22 @@
 import {
-    BiLogoCss3,
-    BiLogoHtml5,
     BiLogoJava,
-    BiLogoJavascript,
     BiLogoReact,
-    BiLogoSpringBoot,
+    BiLogoRedux,
     BiLogoTailwindCss
 } from "react-icons/bi";
+import {SiPython, SiOllama, SiSqlite, SiFastapi} from "react-icons/si";
 
-import {RiGithubFill, RiMusic2Line} from "react-icons/ri";
-import {CgPokemon} from "react-icons/cg";
-
-import pokemonGameGif1 from "../assets/pokemonGameGif1.mp4";
+import pokemonGameGif1 from "../assets/pokemonGameGif1-720p.mp4";
 import pokemonGameGif2 from "../assets/pokemonGameGif2.mp4";
 import pokemonGameImage1 from "../assets/pokemonGameImage1.png";
-import pokemonApiImage1 from "../assets/pokemonApiImage1.png";
-import pokemonApiImage2 from "../assets/pokemonApiImage2.png";
-import pokemonApiImage3 from "../assets/pokemonApiImage3.png";
+import jobScraperImage1 from "../assets/jobScraperImage1.png";
+import jobScraperImage2 from "../assets/jobScraperImage2.png";
+import jobScraperImage3 from "../assets/jobScraperImage3.png";
+
 import spotifyCloneImage1 from "../assets/spotifyCloneImage1.png";
 import spotifyCloneImage2 from "../assets/spotifyCloneImage2.png";
 import spotifyCloneImage3 from "../assets/spotifyCloneImage3.png";
 
-import luffyGameboy from "../assets/luffyGameboy.jpg";
-import luffyPokeball from "../assets/luffyPokeball.jpg";
-import luffyMusic from "../assets/luffyMusic.jpg"
 
 import gridbaseLogo from "../assets/gridbase_logo.png";
 import oldDominionFreightLineLogo from "../assets/old_dominion_freight_line_logo.png";
@@ -42,18 +35,43 @@ export const navLinks = [
 
 export const personalProjects = [
     {
+        title: 'Job Scraper',
+        tagline: 'A self-hosted job aggregator: nine scrapers, a FastAPI backend, and a local LLM that reads the postings for me.',
+        description: 'A FastAPI backend scrapes various job boards into SQLite, closes postings when they come down, ' +
+            'and filters the rest to the 5,000+ roles that match my interests. A local LLM (Ollama, with output constrained to Pydantic schemas) turns freeform ' +
+            '"Who is Hiring" comments into structured listings, summarizes postings, drafts outreach emails and cover letters based on my resume and job description. ' +
+            'A React frontend filters, sorts, and tracks applications. Everything runs locally, with no paid APIs.',
+        navLinks: [
+            {href: 'https://github.com/spasic21/job-scraper', label: 'Source'}
+        ],
+        stack: [
+            {label: 'Python', icon: SiPython},
+            {label: 'FastAPI', icon: SiFastapi},
+            {label: 'React', icon: BiLogoReact},
+            {label: 'Ollama', icon: SiOllama},
+            {label: 'SQLite', icon: SiSqlite},
+        ],
+        metric: {value: '~12,000', label: 'Postings indexed · 1,300+ companies'},
+        images: [
+            jobScraperImage1,
+            jobScraperImage2,
+            jobScraperImage3
+        ]
+    },
+    {
         title: 'Java Pokemon Game',
         tagline: 'A turn-based RPG engine built from scratch in Java — no game frameworks.',
         description: 'A Java turn-based RPG inspired by classic Pokémon mechanics. ' +
             'Features include AI battles, type-based attacks, health management, and a custom game loop. All built without external engines. ' +
             'Demonstrates strong object-oriented design and Java GUI development. Instructions are on GitHub.',
         navLinks: [
-            {icon: RiGithubFill, href: 'https://github.com/spasic21/PokemonClone', label: 'Checkout Github Repo!'},
-            {icon: CgPokemon, href: 'https://github.com/spasic21/PokemonClone/releases/download/v1.0/PokemonClone.jar', label: 'Download Jar File!'}
+            {href: 'https://github.com/spasic21/PokemonClone', label: 'Source'},
+            {href: 'https://github.com/spasic21/PokemonClone/releases/download/v1.0/PokemonClone.jar', label: 'Download .jar'}
         ],
-        logo: luffyGameboy,
-        tech: [
-            BiLogoJava
+        stack: [
+            {label: 'Java', icon: BiLogoJava},
+            {label: 'Swing'},
+            {label: 'Custom game loop'}
         ],
         images: [
             pokemonGameGif1,
@@ -62,40 +80,19 @@ export const personalProjects = [
         ]
     },
     {
-        title: 'Pokemon API',
-        tagline: 'A Spring Boot REST API serving all 251 Gen-I & II Pokémon.',
-        description: 'Developed a RESTful API with Java and Spring Boot to serve structured Pokémon data for the Pokemon game I created. ' +
-            'Supports efficient retrieval by Pokédex number or range (1–251), showcasing scalable design and clean data access to power game logic.',
-        navLinks: [
-            {icon: RiGithubFill, href: 'https://github.com/spasic21/PokemonApi', label: 'Checkout Github Repo!'}
-        ],
-        logo: luffyPokeball,
-        tech: [
-            BiLogoJava,
-            BiLogoSpringBoot
-        ],
-        images: [
-            pokemonApiImage1,
-            pokemonApiImage2,
-            pokemonApiImage3
-        ]
-    },
-    {
         title: 'Music Player App',
         tagline: 'A Spotify-style streaming client in React, Redux & Tailwind.',
         description: 'Built a Spotify-style music player using React, Tailwind CSS, and Redux, integrated with a custom proxy server to fetch and stream music from the Deezer API. ' +
             'Features include track browsing, genre filtering, and responsive playback controls in a sleek, modern UI.',
         navLinks: [
-            {icon: RiGithubFill, href: 'https://github.com/spasic21/react-music-app', label: 'Checkout Github Repo!'},
-            {icon: RiMusic2Line, href: 'https://spasic21.github.io/react-music-app/', label: 'Checkout Live Site!'}
+            {href: 'https://github.com/spasic21/react-music-app', label: 'Source'},
+            {href: 'https://spasic21.github.io/react-music-app/', label: 'Live site'}
         ],
-        logo: luffyMusic,
-        tech: [
-            BiLogoHtml5,
-            BiLogoJavascript,
-            BiLogoCss3,
-            BiLogoReact,
-            BiLogoTailwindCss
+        stack: [
+            {label: 'React', icon: BiLogoReact},
+            {label: 'Redux', icon: BiLogoRedux},
+            {label: 'Tailwind CSS', icon: BiLogoTailwindCss},
+            {label: 'Deezer API'}
         ],
         images: [
             spotifyCloneImage1,
