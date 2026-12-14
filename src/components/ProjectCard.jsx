@@ -1,144 +1,98 @@
-import ProjectImage from "./ProjectImage.jsx";
 import Slideshow from "./Slideshow.jsx";
-import gsap from "gsap";
-import Flip from "gsap/Flip";
-import {useGSAP} from "@gsap/react";
-import {useRef} from "react";
-import {useMediaQuery} from "react-responsive";
-import {RiCloseLine} from "react-icons/ri";
 
-const ProjectCard = ({project, index, isExpanded, toggleExpand}) => {
-    const cardRef = useRef(null);
-    const isMobile = useMediaQuery({maxWidth: 768});
+/*
+ * One manifest entry. Everything a skimmer needs is visible without a click:
+ *   [ log meta ]  [ title · problem · metric · detail · links ]  [ media ]
+ *
+ * Optional project fields — the row stays complete without them:
+ *   year        e.g. '2025'
+ *   stack       [{label: 'Java', icon: BiLogoJava}, {label: 'REST'}]  (icon optional)
+ *   metric      { value: '0.45 → 0.97', label: 'Wall-detection F1' }
+ *   highlights  ['Short engineering point', ...]
+ */
+const ProjectCard = ({project, index, featured}) => {
     const buildNo = String(index + 1).padStart(2, "0");
-
-    useGSAP(() => {
-        if (!cardRef.current) return;
-
-        const element = cardRef.current;
-        const flip = Flip.getState(element);
-
-        if (isExpanded) {
-            // Expand
-            gsap.set(element, {
-                position: "fixed",
-                top: "50%",
-                left: "50%",
-                xPercent: -50,
-                yPercent: -50,
-                width: isMobile ? "90vw" : "50vw",
-                height: "auto",
-                maxHeight: "90vh",
-                zIndex: 50
-            });
-
-            Flip.from(flip, {
-                duration: 0.6,
-                ease: "power2.inOut",
-            });
-        } else {
-            // Collapse
-            gsap.set(element, { clearProps: "all" });
-
-            Flip.from(flip, {
-                duration: 0.6,
-                ease: "power2.inOut",
-            });
-        }
-    }, [isExpanded]);
-
-    const open = () => { if (!isExpanded) toggleExpand(index); };
-    const close = (e) => { e.stopPropagation(); toggleExpand(index); };
-    const onKeyDown = (e) => {
-        if (!isExpanded && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            toggleExpand(index);
-        }
-    };
+    const {title, tagline, description, year, stack = [], metric, highlights = [], navLinks = [], images = []} = project;
 
     return (
-        <div
-            ref={cardRef}
-            onClick={open}
-            onKeyDown={onKeyDown}
-            role={isExpanded ? undefined : "button"}
-            tabIndex={isExpanded ? -1 : 0}
-            aria-expanded={isExpanded}
-            aria-label={isExpanded ? undefined : `${project.title} — open dossier`}
-            className={`project-card group relative flex-1 flex-col h-[390px] bg-ink rounded-3xl text-foam flex items-center p-4 border transition-colors duration-300 ${isExpanded ? "border-gold/60 cursor-default overflow-y-auto" : "border-black-300 hover:border-gold/50 cursor-pointer overflow-hidden"}`}
+        <article
+            className={`grid grid-cols-1 gap-6 border-t border-black-300 py-10 lg:gap-10 ${
+                featured
+                    ? "lg:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.35fr)] lg:py-14"
+                    : "lg:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)]"
+            }`}
         >
-            {/* Hero media — a lazy thumbnail when closed, the full screenshot gallery when open */}
-            <div className="w-full">
-                {isExpanded ? (
-                    <Slideshow images={project.images}/>
-                ) : (
-                    <ProjectImage
-                        imageSrc={project.images[0]}
-                        projectTitle={project.title}
-                        className="aspect-video w-full rounded-2xl mt-1 mb-4 mx-auto h-[150px] md:h-[160px]"
-                    />
+            {/* Log meta — build number, year, and the stack as cargo-tag chips */}
+            <div className="flex flex-row flex-wrap items-baseline gap-x-4 gap-y-3 lg:flex-col lg:items-start">
+                <p className="font-mono text-xs tracking-[0.25em] uppercase text-gold">
+                    Build {buildNo}
+                    {featured && <span className="block mt-1 text-[10px] tracking-[0.3em] text-white-500">Flagship</span>}
+                </p>
+                {year && <p className="font-mono text-xs tracking-[0.2em] text-white-500">{year}</p>}
+                {stack.length > 0 && (
+                    <ul aria-label="Tech stack" className="flex flex-row flex-wrap gap-1.5 lg:flex-col lg:items-start">
+                        {stack.map(({label, icon: Icon}) => (
+                            <li
+                                key={label}
+                                className="inline-flex items-center gap-1.5 rounded-md border border-black-300 bg-ink px-2 py-1 font-mono text-[11px] tracking-wide text-white-600"
+                            >
+                                {Icon && <Icon aria-hidden="true" className="w-5 h-5 shrink-0 text-teal"/>}
+                                {label}
+                            </li>
+                        ))}
+                    </ul>
                 )}
             </div>
 
-            {/* Collapsed face — scannable at a glance: index, title, one-liner, stack */}
-            {!isExpanded && (
-                <div className="w-full flex flex-col gap-2">
-                    <p className="font-mono text-xs tracking-[0.25em] text-gold uppercase">Build {buildNo}</p>
-                    <h2 className="font-display text-xl font-semibold text-foam">{project.title}</h2>
-                    <p className="text-sm text-white-600 leading-snug">{project.tagline}</p>
-                    <div className="flex flex-row flex-wrap gap-2 mt-2">
-                        {project.tech.map((Icon, i) => (
-                            <Icon key={i} className="w-8 h-8 rounded-md p-1.5 bg-black-300 text-white-700"/>
+            {/* The pitch */}
+            <div className="flex flex-col gap-4 min-w-0">
+                <h3 className={`font-display font-semibold tracking-tight text-foam ${featured ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"}`}>
+                    {title}
+                </h3>
+                <p className="text-base md:text-lg text-foam/90 leading-snug">{tagline}</p>
+
+                {metric && (
+                    <div className="border-l-2 border-gold pl-4 py-1">
+                        <p className="font-display text-3xl md:text-4xl font-semibold text-gold leading-none">{metric.value}</p>
+                        <p className="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-white-500">{metric.label}</p>
+                    </div>
+                )}
+
+                <p className="text-sm md:text-base text-white-600 leading-relaxed">{description}</p>
+
+                {highlights.length > 0 && (
+                    <ul className="space-y-2">
+                        {highlights.map((point) => (
+                            <li key={point} className="relative pl-5 text-sm md:text-base text-white-600">
+                                <span className="absolute left-0 top-[0.55em] w-1.5 h-1.5 rounded-full bg-teal/70"/>
+                                {point}
+                            </li>
                         ))}
-                    </div>
-                    <span className="mt-3 font-mono text-[11px] tracking-[0.2em] uppercase text-white-500 group-hover:text-gold transition-colors">
-                        Open dossier &rarr;
-                    </span>
-                </div>
-            )}
+                    </ul>
+                )}
 
-            {/* Expanded detail */}
-            {isExpanded && (
-                <div className="w-full mt-5 flex flex-col gap-4">
-                    <button
-                        onClick={close}
-                        aria-label="Close project"
-                        className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black-300 text-foam flex items-center justify-center hover:bg-gold hover:text-abyss transition-colors"
-                    >
-                        <RiCloseLine className="w-5 h-5"/>
-                    </button>
-
-                    <div>
-                        <p className="font-mono text-xs tracking-[0.25em] text-gold uppercase">Build {buildNo}</p>
-                        <h2 className="font-display text-2xl font-semibold text-foam mt-1">{project.title}</h2>
-                    </div>
-
-                    <div className="flex flex-row flex-wrap gap-2">
-                        {project.tech.map((Icon, i) => (
-                            <Icon key={i} className="w-9 h-9 rounded-md p-2 bg-black-300 text-white-700"/>
-                        ))}
-                    </div>
-
-                    <p className="text-sm md:text-base text-white-600 leading-relaxed">{project.description}</p>
-
-                    <div className="flex flex-row flex-wrap gap-3 pt-1">
-                        {project.navLinks.map(({icon: Icon, href, label}, i) => (
+                {navLinks.length > 0 && (
+                    <div className="flex flex-row flex-wrap gap-x-6 gap-y-2 pt-1">
+                        {navLinks.map(({href, label}) => (
                             <a
-                                key={i}
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-2 rounded-lg border border-gold/50 px-4 py-2 text-sm font-medium text-gold hover:bg-gold hover:text-abyss transition-colors"
+                                key={href}
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
+                                className="font-mono text-xs tracking-[0.2em] uppercase text-teal hover:text-foam transition-colors"
                             >
-                                <Icon className="w-5 h-5"/>
-                                {label}
+                                {label} <span aria-hidden="true">&#8599;</span>
                             </a>
                         ))}
                     </div>
-                </div>
-            )}
-        </div>
+                )}
+            </div>
+
+            {/* Media — inline gallery; no modal, nothing hidden behind a click */}
+            <div className="min-w-0 lg:pt-1">
+                <Slideshow images={images} title={title}/>
+            </div>
+        </article>
     );
 };
 

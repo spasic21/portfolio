@@ -1,51 +1,22 @@
-import {forwardRef, useEffect, useState} from "react";
+import {forwardRef} from "react";
 import {personalProjects} from "../constants/index";
 import ProjectCard from "../components/ProjectCard";
 
-const ProjectShowcase = forwardRef((props, ref) => {
-    const [expandedIndex, setExpandedIndex] = useState(null);
+// The cargo manifest — one full-width log entry per build, read top to bottom.
+// The first entry is the flagship and gets the larger treatment.
+const ProjectShowcase = forwardRef((props, ref) => (
+    <section ref={ref} className="c-space my-20 scroll-mt-20">
+        <div className="w-full text-white-600">
+            <p className="eyebrow">Cargo Hold &middot; Things I&rsquo;ve Built</p>
+            <h2 className="head-text">Project Showcase</h2>
 
-    const toggleExpand = (index) => {
-        setExpandedIndex((prev) => prev === index ? null : index);
-    };
-
-    // Close the open dossier on Escape.
-    useEffect(() => {
-        if (expandedIndex === null) return;
-        const onKey = (e) => { if (e.key === "Escape") setExpandedIndex(null); };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-    }, [expandedIndex]);
-
-    return (
-        <>
-            <section ref={ref} className="c-space my-20 scroll-mt-20">
-                <div className="w-full text-white-600">
-                    <p className="eyebrow">Cargo Hold &middot; Things I've Built</p>
-                    <h3 className="head-text">Project Showcase</h3>
-
-                    <div className="relative flex flex-col md:flex-row gap-5 w-full h-auto mt-10 rounded-3xl overflow-hidden">
-                        {personalProjects.map((project, i) => (
-                            <ProjectCard
-                                key={i}
-                                project={project}
-                                index={i}
-                                isExpanded={expandedIndex === i}
-                                toggleExpand={toggleExpand}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {expandedIndex !== null && (
-                <div
-                    className="fixed inset-0 z-10 bg-black/80"
-                    onClick={() => toggleExpand(expandedIndex)}
-                />
-            )}
-        </>
-    );
-});
+            <div className="mt-12 border-b border-black-300">
+                {personalProjects.map((project, i) => (
+                    <ProjectCard key={project.title} project={project} index={i} featured={i === 0}/>
+                ))}
+            </div>
+        </div>
+    </section>
+));
 
 export default ProjectShowcase;
