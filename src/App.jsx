@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from "react";
 import {Navbar, Hero, ProjectShowcase, WorkExperience, Contact} from "./sections/sectionIndex";
 import SectionDivider from "./components/SectionDivider";
+import Footer from "./components/Footer";
 
 const App = () => {
     const heroRef = useRef(null);
@@ -14,7 +15,7 @@ const App = () => {
         ref.current?.scrollIntoView({ behavior: "smooth" });
     };
 
-    // Live log pose: whichever section crosses the middle of the viewport is our current heading.
+    // A section counts as active once it crosses the middle 10% of the viewport.
     useEffect(() => {
         const sections = {
             Home: heroRef.current,
@@ -61,12 +62,13 @@ const App = () => {
                 onSeeProjects={() => scrollToSection(projectRef)}
                 onContact={() => scrollToSection(contactRef)}
             />
-            <SectionDivider leg="Leg 01" coord="41°N 74°W"/>
+            <SectionDivider leg="Leg 01"/>
             <ProjectShowcase ref={projectRef}/>
-            <SectionDivider leg="Leg 02" coord="38°N 90°W"/>
+            <SectionDivider leg="Leg 02"/>
             <WorkExperience ref={experienceRef}/>
-            <SectionDivider leg="Leg 03" coord="28°N 81°W"/>
+            <SectionDivider leg="Leg 03"/>
             <Contact ref={contactRef}/>
+            <Footer/>
         </main>
     );
 };

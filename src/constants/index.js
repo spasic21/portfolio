@@ -101,75 +101,82 @@ export const personalProjects = [
     }
 ];
 
+// Mirrors the resume word for word: keep titles and dates identical to it.
 export const workExperiences = [
     {
         id: 1,
-        name: 'Gridbase',
-        position: 'Software Engineer',
-        duration: 'October 2025 - June 2026',
+        name: "Gridbase",
+        position: "Software Engineer",
+        duration: "Oct 2025 – Jun 2026",
+        location: "Minneapolis, MN",
         responsibilities: [
-            "Directed AI-assisted development (Claude Code) to rapidly implement features in Go and TypeScript, significantly increasing delivery speed to meet business timelines.",
-            "Conducted thorough code review of AI-generated code, validating correctness, catching edge cases, and ensuring production readiness before deployment.",
-            "Collaborated with leadership to adopt AI-augmented engineering workflows as a means of accelerating feature delivery without sacrificing quality."
+            "Built geospatial and indoor wayfinding features in Go and TypeScript for a facility management platform, ramping up on a new stack to meet accelerated business deadlines.",
+            "Shipped financial analytics for assets and inventory items on the platform.",
+            "Used AI-assisted development (Claude Code) to speed delivery, reviewing all generated code for correctness, edge cases, and production readiness before deployment.",
+            "Worked with leadership to define AI-augmented engineering workflows adopted by the development team.",
         ],
         icon: gridbaseLogo,
     },
     {
         id: 2,
-        name: 'Old Dominion Freight Line',
-        position: 'Associate Software Engineer',
-        duration: 'December 2022 - October 2025',
+        name: "Old Dominion Freight Line",
+        position: "Associate Software Engineer",
+        duration: "Dec 2022 – Oct 2025",
+        location: "Thomasville, NC",
         responsibilities: [
-            "Developed a Java and SQL-based UI and web service for freight line information and route projections, improving trailer time estimation.",
-            "Led migration from Subversion to GitLab, implementing CI/CD pipelines to enhance deployment speed.",
-            "Optimized back-end services, increasing system reliability and reducing downtime."
+            "Built a Java web service and UI backed by SQL that serves freight line information and route projections, giving operations more accurate trailer arrival estimates.",
+            "Led the team's migration from Subversion to GitLab and built GitLab CI/CD pipelines that replaced manual deployments with automated builds and releases.",
+            "Tuned back-end Java services to improve reliability and reduce production downtime.",
+            "Served in the on-call rotation, triaging and resolving production incidents.",
         ],
         icon: oldDominionFreightLineLogo,
     },
     {
         id: 3,
-        name: 'Best Buy',
-        position: 'Software Engineer (Java & Spring Boot)',
-        duration: 'May 2022 - November 2022',
+        name: "Best Buy",
+        position: "Software Engineer (Contract)",
+        duration: "May 2022 – Nov 2022",
+        location: "Minneapolis, MN",
         responsibilities: [
-            "Developed and maintained RESTful APIs using Java and Spring Boot to streamline data access from Amazon S3, increasing data reliability and operational efficiency.",
-            "Led the migration of source code repositories from Bitbucket to GitHub, significantly improving version control workflows and cross-team collaboration.",
-            "Collaborated within a cross-functional Agile team to deliver high-quality solutions on schedule, actively participating in sprint planning, code reviews, and daily stand-ups."
+            "Built REST APIs in Java and Spring Boot for Amazon S3 integrations, improving the reliability of data retrieval.",
+            "Migrated code repositories from Bitbucket to GitHub, simplifying CI/CD and release workflows.",
+            "Wrote unit and integration tests on an Agile/Scrum team to support production deployments.",
         ],
         icon: bestBuyLogo,
     },
     {
         id: 4,
-        name: 'Marriott Vacations Worldwide',
-        position: 'Back-End Java Developer',
-        duration: 'April 2021 - April 2022',
+        name: "Marriott Vacations Worldwide",
+        position: "Software Engineer (Contract)",
+        duration: "Apr 2021 – Apr 2022",
+        location: "Orlando, FL",
         responsibilities: [
-            "Developed Spring Boot REST APIs for seamless integration with React and mobile apps.",
-            "Streamlined CMS operations with Jahia, improving front-end data presentation.",
-            "Contributed to front-end updates on Vistana’s WordPress platform."
+            "Built Spring Boot REST APIs consumed by React web and mobile applications, improving CMS application performance.",
+            "Integrated data pipelines with Jahia CMS and supported WordPress front-end updates.",
         ],
         icon: marriottVacationsWorldwideLogo,
     },
     {
         id: 5,
-        name: 'Andersen Windows',
-        position: 'Software Engineer',
-        duration: 'October 2019 - March 2020',
+        name: "Andersen Windows",
+        position: "Software Engineer (Contract)",
+        duration: "Oct 2019 – Mar 2020",
+        location: "Oak Park Heights, MN",
         responsibilities: [
-            "Modernized legacy processes by replacing Excel macros with a Java Spring Boot application.",
-            "Implemented Hibernate for efficient data retrieval, improving performance and accuracy."
+            "Replaced manual Excel macro workflows with a Java Spring Boot application, eliminating repetitive manual data processing.",
+            "Improved the performance of complex database queries using Hibernate.",
         ],
         icon: andersenWindowsLogo,
     },
     {
         id: 6,
-        name: 'Express Scripts',
-        position: 'Back-End Java Developer',
-        duration: 'December 2018 - June 2019',
+        name: "Express Scripts",
+        position: "Software Engineer (Contract)",
+        duration: "Dec 2018 – Jun 2019",
+        location: "Bloomington, MN",
         responsibilities: [
-            "Redesigned Spring Boot REST APIs for the customer rebate application, improving performance.",
-            "Optimized data processing using Hibernate for complex Oracle SQL queries.",
-            "Strengthened code reliability with JUnit and Mockito unit testing."
+            "Redesigned a REST rebate API in Java and Spring Boot, reducing response times.",
+            "Added JUnit and Mockito test coverage to previously untested legacy modules.",
         ],
         icon: expressScriptsLogo,
     }

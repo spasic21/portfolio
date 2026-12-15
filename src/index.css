@@ -20,7 +20,7 @@ body {
     }
 }
 
-/* Keyboard focus — visible on the sea-navy base */
+/* Keyboard focus */
 :where(a, button, input, textarea, [tabindex]):focus-visible {
     outline: 2px solid #F2A93B;
     outline-offset: 3px;
@@ -36,7 +36,6 @@ body {
         @apply absolute top-full left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-ink text-foam border border-black-500 font-mono text-xs px-2 py-1 mt-1 rounded z-10 whitespace-nowrap;
     }
 
-    /* Section eyebrow — a ship's-log entry: mono, gold, wide-tracked */
     .eyebrow {
         @apply inline-flex items-center gap-2 font-mono uppercase text-xs sm:text-sm tracking-[0.25em] text-gold;
     }
@@ -79,15 +78,10 @@ body {
     }
 
     /*  work experience section */
-    .work-canvas {
-        @apply col-span-1 rounded-3xl bg-black-200 border border-black-300;
-    }
-
     .work-content_logo {
         @apply rounded-full w-16 h-16 p-2 bg-black-600 ring-1 ring-black-500 group-hover:ring-gold transition-all duration-500;
     }
 
-    /* Gold port marker pinned to the rail */
     .port-node {
         @apply absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-abyss opacity-70 group-hover:opacity-100 transition-opacity duration-500;
     }
@@ -98,7 +92,7 @@ body {
 
     /* contact section */
     .field-label {
-        @apply text-lg text-white-600;
+        @apply block font-mono uppercase text-xs tracking-[0.2em] text-white-600;
     }
 
     .field-input {
@@ -106,15 +100,19 @@ body {
     }
 
     .field-btn {
-        @apply bg-gold px-5 py-2 min-h-12 rounded-lg shadow-black-200 shadow-2xl flex justify-center items-center text-lg font-semibold text-abyss gap-3 transition-transform hover:-translate-y-0.5;
+        @apply bg-gold px-5 py-2 min-h-12 rounded-lg shadow-black-200 shadow-2xl flex justify-center items-center text-lg font-semibold text-abyss gap-3 transition-[transform,opacity] enabled:hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-wait cursor-pointer;
     }
 
     .field-btn_arrow {
         @apply w-6 h-6 object-contain;
     }
 
+    .log-card {
+        @apply relative rounded-2xl bg-ink border border-black-300 p-6 sm:p-8;
+    }
+
     .contact-link {
-        @apply inline-flex items-center gap-2 rounded-lg border border-black-300 px-3 py-2 text-sm text-white-700 hover:border-gold/50 hover:text-gold transition-colors;
+        @apply inline-flex items-center gap-2 rounded-lg border border-black-300 px-3 py-2 text-sm text-white-700 hover:border-gold/50 hover:text-gold transition-colors cursor-pointer;
     }
 }
 

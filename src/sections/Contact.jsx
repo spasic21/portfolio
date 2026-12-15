@@ -1,49 +1,62 @@
-import {forwardRef, Suspense, useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import emailjs from '@emailjs/browser';
-import {RiArrowRightUpLine, RiCheckLine, RiGithubFill, RiLinkedinFill, RiMailLine} from "react-icons/ri";
-import {Canvas} from "@react-three/fiber";
-import {OrbitControls} from "@react-three/drei";
-import CanvasLoader from "../components/CanvasLoader.jsx";
-import Avatar from "../components/Avatar.jsx";
+import {RiArrowRightLine, RiCheckLine, RiGithubFill, RiLinkedinFill, RiMailLine} from "react-icons/ri";
+import strawHatHead from "../assets/straw-hat-head.png";
 
-const Contact = forwardRef((props, ref) => {
+const email = "aspasic21@gmail.com";
+const EMPTY_FORM = {name: "", email: "", message: "", company: ""};
+
+const LOG = [
+    {label: "Position", value: "Hudson, WI · Minneapolis–St. Paul area", note: "44°58′N 92°45′W"},
+    {label: "Heading", value: "Open to software engineering roles"},
+    {label: "Response", value: "Usually within a day or two"},
+];
+
+const Contact = ({ref}) => {
     const [loading, setLoading] = useState(false);
     const [statusMessage, setStatusMessage] = useState(null);
-    const [animationName, setAnimationName] = useState("idle");
     const [copied, setCopied] = useState(false);
 
-    const email = "aspasic21@gmail.com";
+    const [form, setForm] = useState(EMPTY_FORM);
+    const copiedTimer = useRef(null);
+
+    useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
     const copyEmail = async () => {
         try {
             await navigator.clipboard.writeText(email);
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
+            clearTimeout(copiedTimer.current);
+            copiedTimer.current = setTimeout(() => setCopied(false), 2000);
         } catch {
             window.location.href = `mailto:${email}`;
         }
     };
 
-    const [form, setForm] = useState({
-        name: '',
-        email: '',
-        message: ''
-    });
-
+    // Only the success note clears itself — an error stays until the next attempt so it can't be missed.
     useEffect(() => {
-        if (statusMessage) {
+        if (statusMessage?.type === "success") {
             const timer = setTimeout(() => setStatusMessage(null), 5000);
             return () => clearTimeout(timer);
         }
     }, [statusMessage]);
 
     const handleChange = ({target: {name, value}}) => {
-        setForm({ ...form, [name]: value });
-    }
+        setForm((prev) => ({...prev, [name]: value}));
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        // Honeypot: the hidden "company" field is invisible to people, so only bots fill it in.
+        if (form.company) {
+            setForm(EMPTY_FORM);
+            setStatusMessage({type: "success", text: "Signal received — I'll be in touch soon."});
+            return;
+        }
+
         setLoading(true);
+        setStatusMessage(null);
 
         try {
             await emailjs.send(
@@ -53,111 +66,129 @@ const Contact = forwardRef((props, ref) => {
                     from_name: form.name,
                     to_name: "Aleksandar Spasic",
                     from_email: form.email,
-                    to_email: 'aspasic21@gmail.com',
                     message: form.message
                 },
-                import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-            )
+                {
+                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+                    blockHeadless: true,
+                    limitRate: {id: "contact-form", throttle: 60000},
+                }
+            );
 
-            setLoading(false);
-            setStatusMessage({ type: "success", text: "Your message has been sent!" });
-
-            setForm({
-                name: "",
-                email: "",
-                message: ""
-            });
-
+            setStatusMessage({ type: "success", text: "Signal received — I'll be in touch soon." });
+            setForm(EMPTY_FORM);
         } catch (error) {
+            if (error?.status === 429) {
+                setStatusMessage({type: "error", text: "Message already sent. Please wait a minute before sending another."});
+            } else {
+                console.error(error);
+                setStatusMessage({type: "error", text: `Something went wrong. Please try again, or email me at ${email}.`});
+            }
+        } finally {
             setLoading(false);
-            console.log(error);
-            setStatusMessage({ type: "error", text: "Something went wrong. Please try again." });
         }
-    }
+    };
 
     return (
         <section ref={ref} className="c-space my-20 scroll-mt-20">
-            <div className="min-h-96 grid grid-cols-1 md:grid-cols-2 gap-10 justify-center">
-                <div>
-                    <p className="eyebrow">Send a Signal &middot; Get in Touch</p>
-                    <h2 className="head-text">Contact Me</h2>
-                    <form onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
-                        <label className="space-y-3">
-                            <span className="field-label">
-                                Full Name
-                            </span>
-                            <input
-                                type="text"
-                                name="name"
-                                value={form.name}
-                                onChange={handleChange}
-                                onPointerOver={() => setAnimationName('clapping')}
-                                onFocus={() => setAnimationName('clapping')}
-                                onPointerOut={() => setAnimationName('idle')}
-                                required
-                                className="field-input"
-                                placeholder="Aleksandar Spasic"
-                            />
-                        </label>
-                        <label className="space-y-3">
-                            <span className="field-label">
-                                Email
-                            </span>
-                            <input
-                                type="email"
-                                name="email"
-                                value={form.email}
-                                onChange={handleChange}
-                                onPointerOver={() => setAnimationName('cheering')}
-                                onFocus={() => setAnimationName('cheering')}
-                                onPointerOut={() => setAnimationName('idle')}
-                                required
-                                className="field-input"
-                                placeholder="aspasic21@gmail.com"
-                            />
-                        </label>
-                        <label className="space-y-3">
-                            <span className="field-label">
-                                Message
-                            </span>
-                            <textarea
-                                name="message"
-                                value={form.message}
-                                onChange={handleChange}
-                                onPointerOver={() => setAnimationName('dancing')}
-                                onFocus={() => setAnimationName('dancing')}
-                                onPointerOut={() => setAnimationName('idle')}
-                                required
-                                rows={5}
-                                className="field-input"
-                                placeholder="I'd love to discuss an opportunity..."
-                            />
-                        </label>
+            <p className="eyebrow">Send a Signal &middot; Get in Touch</p>
+            <h2 className="head-text">Contact Me</h2>
 
-                        <button
-                            className="field-btn"
-                            type="submit"
-                            disabled={loading}
-                            onPointerOver={() => setAnimationName('salute')}
-                            onPointerOut={() => setAnimationName('idle')}
-                        >
-                            {loading ? 'Sending...' : 'Send Message'}
-                            <RiArrowRightUpLine className="field-btn_arrow"/>
-                        </button>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                <form onSubmit={handleSubmit} className="flex flex-col space-y-7">
+                    <label className="space-y-3">
+                        <span className="field-label">Name</span>
+                        <input
+                            type="text"
+                            name="name"
+                            autoComplete="name"
+                            maxLength={100}
+                            value={form.name}
+                            onChange={handleChange}
+                            required
+                            className="field-input"
+                            placeholder="Your name"
+                        />
+                    </label>
+                    <label className="space-y-3">
+                        <span className="field-label">Email</span>
+                        <input
+                            type="email"
+                            name="email"
+                            autoComplete="email"
+                            maxLength={254}
+                            value={form.email}
+                            onChange={handleChange}
+                            required
+                            className="field-input"
+                            placeholder="you@company.com"
+                        />
+                    </label>
+                    <label className="space-y-3">
+                        <span className="field-label">Message</span>
+                        <textarea
+                            name="message"
+                            value={form.message}
+                            onChange={handleChange}
+                            required
+                            rows={5}
+                            maxLength={5000}
+                            className="field-input"
+                            placeholder="I'd love to discuss an opportunity..."
+                        />
+                    </label>
 
-                        <p
-                            role="status"
-                            aria-live="polite"
-                            className={`text-center text-sm min-h-[1.25rem] font-mono ${statusMessage ? (statusMessage.type === "success" ? "text-teal" : "text-rust") : ""}`}
-                        >
-                            {statusMessage?.text}
-                        </p>
-                    </form>
+                    <input
+                        type="text"
+                        name="company"
+                        value={form.company}
+                        onChange={handleChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="absolute -left-[9999px] h-px w-px opacity-0"
+                    />
 
-                    {/* Fallback hailing frequencies — for anyone who'd rather skip the form */}
-                    <div className="mt-8 flex flex-col gap-3">
-                        <p className="eyebrow">Or Send Word</p>
-                        <div className="flex flex-wrap gap-3">
+                    <button className="field-btn" type="submit" disabled={loading}>
+                        {loading ? 'Sending...' : 'Send Message'}
+                        <RiArrowRightLine className="field-btn_arrow"/>
+                    </button>
+
+                    <p
+                        role="status"
+                        aria-live="polite"
+                        className={`text-center text-sm min-h-[1.25rem] font-mono ${statusMessage ? (statusMessage.type === "success" ? "text-teal" : "text-rust") : ""}`}
+                    >
+                        {statusMessage?.text}
+                    </p>
+                </form>
+
+                <aside className="log-card">
+                    <img
+                        src={strawHatHead}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="absolute top-4 right-4 sm:top-5 sm:right-5 w-16 sm:w-20 -rotate-6"
+                    />
+
+                    <p className="eyebrow">Log Entry</p>
+
+                    <dl className="mt-6 space-y-5">
+                        {LOG.map(({label, value, note}) => (
+                            <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 items-baseline">
+                                <dt className="field-label">{label}</dt>
+                                <dd className="text-foam">
+                                    {value}
+                                    {note && <span className="block mt-1 font-mono text-xs tracking-wider text-white-500">{note}</span>}
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+
+                    <div className="mt-8 pt-6 border-t border-black-300">
+                        <p className="field-label">Direct Channels</p>
+                        <div className="mt-4 flex flex-wrap gap-3">
                             <button
                                 type="button"
                                 onClick={copyEmail}
@@ -175,22 +206,10 @@ const Contact = forwardRef((props, ref) => {
                             </a>
                         </div>
                     </div>
-                </div>
-
-                <div className="work-canvas">
-                    <Canvas>
-                        <ambientLight intensity={7} />
-                        <spotLight position={[10, 10, 10]} angle={0.15} penubra={1} />
-                        <directionalLight position={[10, 10, 10]} intensity={1} />
-                        <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
-                        <Suspense fallback={<CanvasLoader />}>
-                            <Avatar position-y={-2} scale={2} animationName={animationName}/>
-                        </Suspense>
-                    </Canvas>
-                </div>
+                </aside>
             </div>
         </section>
     );
-});
+};
 
 export default Contact;

@@ -90,7 +90,6 @@ const Slideshow = ({images = [], title = "Project"}) => {
                 />
             ))}
 
-            {/* Log coordinate — which frame of the record you're viewing */}
             <span className="absolute top-3 left-3 font-mono text-[11px] tracking-[0.2em] text-foam/80 bg-abyss/70 px-2 py-1 rounded">
                 {String(currentIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
