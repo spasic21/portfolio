@@ -2,14 +2,17 @@ import {useState} from "react";
 import {navLinks} from "../constants/index";
 import {RiCloseLine, RiGithubFill, RiLinkedinFill, RiMenuFill} from "react-icons/ri";
 
-const NavItems = ({onNavClick, activeSection}) => {
+const NavItems = ({onNavClick, activeSection, onSelect}) => {
     return (
         <ul className="navbar">
             {navLinks.map(({id, name}) => (
                 <li key={id}>
                     <button
                         className={`group ${activeSection === name ? "is-active" : ""}`}
-                        onClick={onNavClick[name]}
+                        onClick={() => {
+                            onNavClick[name]?.();
+                            onSelect?.();
+                        }}
                         aria-current={activeSection === name ? "true" : undefined}
                     >
                         <span>{name}</span>
@@ -63,7 +66,13 @@ const Navbar = ({onNavClick, activeSection}) => {
                         </a>
                     </div>
 
-                    <button onClick={toggleMenu} className="text-neutral-400 hover:text-white focus:outline-none sm:hidden flex">
+                    <button
+                        onClick={toggleMenu}
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-nav"
+                        className="text-neutral-400 hover:text-white focus:outline-none sm:hidden flex"
+                    >
                         {isOpen ? <RiCloseLine className="w-6 h-6" /> : <RiMenuFill className="w-6 h-6" />}
                     </button>
 
@@ -73,9 +82,10 @@ const Navbar = ({onNavClick, activeSection}) => {
                 </div>
             </div>
 
-            <div className={`nav-sidebar ${isOpen ? 'max-h-screen' : 'max-h-0'}`}>
+            {/* inert while collapsed so the hidden links drop out of the tab order and the accessibility tree */}
+            <div id="mobile-nav" inert={!isOpen} className={`nav-sidebar ${isOpen ? 'max-h-screen' : 'max-h-0'}`}>
                 <nav className="p-5">
-                    <NavItems onNavClick={onNavClick}/>
+                    <NavItems onNavClick={onNavClick} activeSection={activeSection} onSelect={() => setIsOpen(false)}/>
                 </nav>
             </div>
         </header>

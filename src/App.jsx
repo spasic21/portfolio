@@ -1,12 +1,11 @@
 import {useEffect, useRef, useState} from "react";
-import {Navbar, Hero, ProjectShowcase, WorkExperience, TechStack, Contact} from "./sections/sectionIndex";
+import {Navbar, Hero, ProjectShowcase, WorkExperience, Contact} from "./sections/sectionIndex";
 import SectionDivider from "./components/SectionDivider";
 
 const App = () => {
     const heroRef = useRef(null);
     const projectRef = useRef(null);
     const experienceRef = useRef(null);
-    const techStackRef = useRef(null);
     const contactRef = useRef(null);
 
     const [activeSection, setActiveSection] = useState("Home");
@@ -21,7 +20,6 @@ const App = () => {
             Home: heroRef.current,
             Projects: projectRef.current,
             Work: experienceRef.current,
-            Tech: techStackRef.current,
             Contact: contactRef.current,
         };
 
@@ -54,7 +52,6 @@ const App = () => {
                     Home: () => scrollToSection(heroRef),
                     Projects: () => scrollToSection(projectRef),
                     Work: () => scrollToSection(experienceRef),
-                    Tech: () => scrollToSection(techStackRef),
                     Contact: () => scrollToSection(contactRef)
                 }}
             />
@@ -68,9 +65,7 @@ const App = () => {
             <ProjectShowcase ref={projectRef}/>
             <SectionDivider leg="Leg 02" coord="38°N 90°W"/>
             <WorkExperience ref={experienceRef}/>
-            <SectionDivider leg="Leg 03" coord="44°N 93°W"/>
-            <TechStack ref={techStackRef}/>
-            <SectionDivider leg="Leg 04" coord="28°N 81°W"/>
+            <SectionDivider leg="Leg 03" coord="28°N 81°W"/>
             <Contact ref={contactRef}/>
         </main>
     );

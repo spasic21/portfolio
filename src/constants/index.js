@@ -29,8 +29,7 @@ export const navLinks = [
     { id: 1, name: 'Home' },
     { id: 2, name: 'Projects' },
     { id: 3, name: 'Work' },
-    { id: 4, name: 'Tech' },
-    { id: 5, name: 'Contact' },
+    { id: 4, name: 'Contact' },
 ];
 
 export const personalProjects = [
@@ -175,30 +174,3 @@ export const workExperiences = [
         icon: expressScriptsLogo,
     }
 ];
-
-export const techStackIcons = [
-    {
-        name: "Java Developer",
-        modelPath: "models/java.glb",
-        scale: 1.2,
-        rotation: [0, 0, 0]
-    },
-    {
-        name: "React Developer",
-        modelPath: "models/react.glb",
-        scale: 1,
-        rotation: [0, 0, 0]
-    },
-    {
-        name: "Interactive Developer",
-        modelPath: "models/three_js.glb",
-        scale: 0.05,
-        rotation: [0, 0, 0]
-    },
-    {
-        name: "Project Manager",
-        modelPath: "models/git.glb",
-        scale: 2.8,
-        rotation: [0, 0, 0]
-    },
-]
