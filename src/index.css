@@ -36,17 +36,8 @@ body {
         @apply absolute top-full left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-ink text-foam border border-black-500 font-mono text-xs px-2 py-1 mt-1 rounded z-10 whitespace-nowrap;
     }
 
-    .eyebrow {
-        @apply inline-flex items-center gap-2 font-mono uppercase text-xs sm:text-sm tracking-[0.25em] text-gold;
-    }
-
-    .eyebrow::before {
-        content: "";
-        @apply inline-block w-6 h-px bg-gold/60;
-    }
-
     .head-text {
-        @apply font-display sm:text-5xl text-4xl font-semibold text-foam tracking-tight mt-3;
+        @apply font-display sm:text-5xl text-4xl font-semibold text-foam tracking-tight;
     }
 
     .navbar {

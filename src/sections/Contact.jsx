@@ -51,7 +51,7 @@ const Contact = ({ref}) => {
         // Honeypot: the hidden "company" field is invisible to people, so only bots fill it in.
         if (form.company) {
             setForm(EMPTY_FORM);
-            setStatusMessage({type: "success", text: "Signal received — I'll be in touch soon."});
+            setStatusMessage({type: "success", text: "Thanks, your message was sent. I'll be in touch soon."});
             return;
         }
 
@@ -75,7 +75,7 @@ const Contact = ({ref}) => {
                 }
             );
 
-            setStatusMessage({ type: "success", text: "Signal received — I'll be in touch soon." });
+            setStatusMessage({ type: "success", text: "Thanks, your message was sent. I'll be in touch soon." });
             setForm(EMPTY_FORM);
         } catch (error) {
             if (error?.status === 429) {
@@ -91,7 +91,6 @@ const Contact = ({ref}) => {
 
     return (
         <section ref={ref} className="c-space my-20 scroll-mt-20">
-            <p className="eyebrow">Send a Signal &middot; Get in Touch</p>
             <h2 className="head-text">Contact Me</h2>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
@@ -172,11 +171,9 @@ const Contact = ({ref}) => {
                         className="absolute top-4 right-4 sm:top-5 sm:right-5 w-16 sm:w-20 -rotate-6"
                     />
 
-                    <p className="eyebrow">Log Entry</p>
-
-                    <dl className="mt-6 space-y-5">
+                    <dl className="space-y-5">
                         {LOG.map(({label, value, note}) => (
-                            <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 items-baseline">
+                            <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 items-baseline first:pr-16 sm:first:pr-20">
                                 <dt className="field-label">{label}</dt>
                                 <dd className="text-foam">
                                     {value}

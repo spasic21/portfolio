@@ -8,7 +8,7 @@ const Footer = () => (
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-black-500"/>
         </div>
         <p className="mt-4 text-center font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-white-500">
-            End of Log &middot; &copy; {new Date().getFullYear()} Aleksandar Spasic
+            &copy; {new Date().getFullYear()} Aleksandar Spasic
         </p>
     </footer>
 );
