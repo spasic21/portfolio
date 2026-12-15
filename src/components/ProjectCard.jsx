@@ -1,10 +1,7 @@
 import Slideshow from "./Slideshow.jsx";
 
 /*
- * One manifest entry. Everything a skimmer needs is visible without a click:
- *   [ log meta ]  [ title · problem · metric · detail · links ]  [ media ]
- *
- * Optional project fields — the row stays complete without them:
+ * Optional project fields; the row stays complete without them:
  *   year        e.g. '2025'
  *   stack       [{label: 'Java', icon: BiLogoJava}, {label: 'REST'}]  (icon optional)
  *   metric      { value: '0.45 → 0.97', label: 'Wall-detection F1' }
@@ -22,7 +19,6 @@ const ProjectCard = ({project, index, featured}) => {
                     : "lg:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)]"
             }`}
         >
-            {/* Log meta — build number, year, and the stack as cargo-tag chips */}
             <div className="flex flex-row flex-wrap items-baseline gap-x-4 gap-y-3 lg:flex-col lg:items-start">
                 <p className="font-mono text-xs tracking-[0.25em] uppercase text-gold">
                     Build {buildNo}
@@ -44,7 +40,6 @@ const ProjectCard = ({project, index, featured}) => {
                 )}
             </div>
 
-            {/* The pitch */}
             <div className="flex flex-col gap-4 min-w-0">
                 <h3 className={`font-display font-semibold tracking-tight text-foam ${featured ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"}`}>
                     {title}
@@ -88,7 +83,6 @@ const ProjectCard = ({project, index, featured}) => {
                 )}
             </div>
 
-            {/* Media — inline gallery; no modal, nothing hidden behind a click */}
             <div className="min-w-0 lg:pt-1">
                 <Slideshow images={images} title={title}/>
             </div>

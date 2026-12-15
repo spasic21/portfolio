@@ -3,10 +3,7 @@ import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
 import profilePic from "../assets/profile-pic.jpg";
 
-// Hero: the career plotted as a course on a nautical chart.
-
 // Ports of call, oldest first. Positions are in the SVG's 1200×700 viewBox.
-// Courses are straight legs between ports, the way a navigator plots them.
 // Every leg climbs: on a chart "up" reads as progress, so no port sits lower than the last.
 const PORTS = [
     {name: "Express Scripts", year: "2018", x: 800, y: 630},
@@ -99,7 +96,7 @@ const Hero = ({ref, onSeeProjects, onContact}) => {
             window.removeEventListener("keydown", onKey);
             viewport.removeEventListener("resize", recentre);
         };
-    });
+    }, [isZoomed]); // eslint-disable-line react-hooks/exhaustive-deps -- toggleZoom only depends on isZoomed
 
     useGSAP(() => {
         const mm = gsap.matchMedia();
@@ -112,7 +109,6 @@ const Hero = ({ref, onSeeProjects, onContact}) => {
                 .fromTo(reveal,
                     {strokeDasharray: length, strokeDashoffset: length},
                     {strokeDashoffset: 0, duration: 2.6})
-                // Each port lights up as the course reaches it.
                 .from(".port", {scale: 0, opacity: 0, transformOrigin: "center", duration: 0.35, stagger: 2.6 / PORTS.length}, 0.1)
                 .from(".port-label", {opacity: 0, duration: 0.4, stagger: 2.6 / PORTS.length}, 0.25);
         });

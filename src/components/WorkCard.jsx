@@ -1,6 +1,5 @@
-const WorkCard = ({name, position, duration, responsibilities, icon}) => (
+const WorkCard = ({name, position, duration, location, responsibilities, icon}) => (
     <div className="group flex flex-row w-full">
-        {/* Route rail — each role is a port; the gold node marks the stop, the line is the course sailed */}
         <div className="flex flex-col items-center py-2">
             <div className="work-content_logo relative">
                 <img src={icon} alt={`${name} logo`} className="w-full h-full rounded-full"/>
@@ -10,7 +9,10 @@ const WorkCard = ({name, position, duration, responsibilities, icon}) => (
         </div>
 
         <div className="sm:p-5 px-2.5 py-5 flex-1">
-            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-gold mb-2">{duration}</p>
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-gold mb-2">
+                {duration}
+                {location && <span className="text-white-500"> &middot; {location}</span>}
+            </p>
             <p className="font-display font-semibold text-xl md:text-2xl text-foam">{name}</p>
             <p className="text-base md:text-lg text-white-600 mb-5">{position}</p>
 

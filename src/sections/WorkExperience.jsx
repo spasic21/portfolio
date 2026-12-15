@@ -2,9 +2,8 @@ import {workExperiences} from "../constants/index.js";
 import WorkCard from "../components/WorkCard.jsx";
 import gsap from "gsap";
 import {useGSAP} from "@gsap/react";
-import {forwardRef} from "react";
 
-const WorkExperience = forwardRef((props, ref) => {
+const WorkExperience = ({ref}) => {
     useGSAP(() => {
         const mm = gsap.matchMedia();
 
@@ -37,15 +36,15 @@ const WorkExperience = forwardRef((props, ref) => {
                 <h2 className="head-text">Work Experience</h2>
 
                 <div className="sm:py-10 py-5 sm:px-5 px-2.5">
-                    {workExperiences.map(({id, name, position, duration, responsibilities, icon}) => (
+                    {workExperiences.map(({id, ...job}) => (
                         <div key={id} className="workText flex gap-5 md:gap-10 xl:gap-20 relative">
-                            <WorkCard name={name} position={position} duration={duration} responsibilities={responsibilities} icon={icon} />
+                            <WorkCard {...job} />
                         </div>
                     ))}
                 </div>
             </div>
         </section>
     );
-});
+};
 
 export default WorkExperience;
